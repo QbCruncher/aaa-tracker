@@ -220,7 +220,7 @@
 <header>
   <h1>AI Agent Avalanche (AAA)</h1>
   <p class="subtitle">AI agents are racing to become the same product: a personal assistant that can run your entire digital life. This tracker shows how close each one is right now.</p>
-  <div class="update-note">Last updated: Nov 25, 2026 · Green = fully available</div>
+  <div class="update-note">Last updated: Nov 26, 2026 · Green = fully available</div>
 </header>
 
 <div class="container">
@@ -269,7 +269,7 @@
         <tbody id="tbody"></tbody>
       </table>
     </div>
-    <p style="font-size:0.8rem; color:var(--muted); margin-top:0.75rem;">Hover a colored cell to read its note. Tap the cell to keep the note open, including on a phone, and tap outside it to dismiss it. Green and yellow cells include a link to an official source. Cells with a green glow and “NEW” badge improved recently (red→yellow, red→green, or yellow→green). Statuses as of Nov 25, 2026. Edit the data object in this file to turn cells green as features ship.</p>
+    <p style="font-size:0.8rem; color:var(--muted); margin-top:0.75rem;">Hover a colored cell to read its note. Tap the cell to keep the note open, including on a phone, and tap outside it to dismiss it. Green and yellow cells include a link to an official source. Cells with a green glow and “NEW” badge improved recently (red→yellow, red→green, or yellow→green). Statuses as of Nov 26, 2026. Edit the data object in this file to turn cells green as features ship.</p>
   </div>
 </div>
 
@@ -447,9 +447,21 @@ const capabilities = [
         note: "ChatGPT Wallet (Nov 13, 2026): pays with a network token from Amex, Mastercard, or Visa, not the real card. Every purchase needs user review plus Face ID or fingerprint. Rewards and eligible dispute protections kept. Rolling out through dots to Pro subscribers 18+ in the US with eligible US-issued cards. Delegated spend limits are a future direction.",
         source: "https://openai.com/index/introducing-chatgpt-wallet/"
       },
-      "Claude Duet": { level: "unknown" },
-      "GrokBot": { level: "unknown" },
-      "Muse": { level: "unknown" },
+      "Claude Duet": {
+        level: "partial",
+        note: "Pays through Link by Stripe or Shop Pay with a one-time card scoped to the approved merchant and amount, so Duet never sees full card numbers. You approve each purchase (Link: approve the Spend Request in the Link app). US Pro, Max, and Ultra plans only; no recurring payments with Link.",
+        source: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
+      },
+      "GrokBot": {
+        level: "partial",
+        note: "With Link connected, the Bot asks you to approve a one-time card for a single purchase (merchant, items, and total shown; you finish authorizing on Link). Wallets such as Link, X Money, and Shop Pay connect under Settings → Vault, one order card per payment. Saved Vault cards can also fill in at checkout without per-use approval.",
+        source: "https://docs.x.ai/grok-bot/vault"
+      },
+      "Muse": {
+        level: "partial",
+        note: "Link by Stripe (recommended) issues a one-time card number for each purchase, so your real card number stays private; Muse always asks for approval before completing a purchase. It can also log in and pay with a card saved on a merchant account.",
+        source: "https://www.meta.com/help/superintelligence/1436362127544482/"
+      },
       "Gemini Spark": {
         level: "partial",
         note: "Google Pay checkout via the Agent Payments Protocol (AP2) with tokenized Mastercard and Visa cards (Amex coming soon). Set a hard spending cap upfront; Gemini asks for confirmation or pre-approval before buying. Rewards and purchase protections kept, receipts land in Google Wallet. US first, launched Nov 17, 2026.",
