@@ -450,17 +450,20 @@ const capabilities = [
       "Claude Duet": {
         level: "partial",
         note: "Pays through Link by Stripe or Shop Pay with a one-time card scoped to the approved merchant and amount, so Duet never sees full card numbers. You approve each purchase (Link: approve the Spend Request in the Link app). US Pro, Max, and Ultra plans only; no recurring payments with Link.",
-        source: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
+        source: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet",
+        improved: "2026-11-26"
       },
       "GrokBot": {
         level: "partial",
         note: "With Link connected, the Bot asks you to approve a one-time card for a single purchase (merchant, items, and total shown; you finish authorizing on Link). Wallets such as Link, X Money, and Shop Pay connect under Settings → Vault, one order card per payment. Saved Vault cards can also fill in at checkout without per-use approval.",
-        source: "https://docs.x.ai/grok-bot/vault"
+        source: "https://docs.x.ai/grok-bot/vault",
+        improved: "2026-11-26"
       },
       "Muse": {
         level: "partial",
         note: "Link by Stripe (recommended) issues a one-time card number for each purchase, so your real card number stays private; Muse always asks for approval before completing a purchase. It can also log in and pay with a card saved on a merchant account.",
-        source: "https://www.meta.com/help/superintelligence/1436362127544482/"
+        source: "https://www.meta.com/help/superintelligence/1436362127544482/",
+        improved: "2026-11-26"
       },
       "Gemini Spark": {
         level: "partial",
