@@ -220,7 +220,7 @@
 <header>
   <h1>AI Agent Avalanche (AAA)</h1>
   <p class="subtitle">AI agents are racing to become the same product: a personal assistant that can run your entire digital life. This tracker shows how close each one is right now.</p>
-  <div class="update-note">Last updated: Dec 11, 2026 · Green = fully available</div>
+  <div class="update-note">Last updated: Dec 21, 2026 · Green = fully available</div>
 </header>
 
 <div class="container">
@@ -269,7 +269,7 @@
         <tbody id="tbody"></tbody>
       </table>
     </div>
-    <p style="font-size:0.8rem; color:var(--muted); margin-top:0.75rem;">Hover a colored cell to read its note. Tap the cell to keep the note open, including on a phone, and tap outside it to dismiss it. Green and yellow cells include a link to an official source. Cells with a green glow and “NEW” badge improved recently (red→yellow, red→green, or yellow→green). Statuses as of Dec 11, 2026. Edit the data object in this file to turn cells green as features ship.</p>
+    <p style="font-size:0.8rem; color:var(--muted); margin-top:0.75rem;">Hover a colored cell to read its note. Tap the cell to keep the note open, including on a phone, and tap outside it to dismiss it. Green and yellow cells include a link to an official source. Cells with a green glow and “NEW” badge improved recently (red→yellow, red→green, or yellow→green). Statuses as of Dec 21, 2026. Edit the data object in this file to turn cells green as features ship.</p>
   </div>
 </div>
 
@@ -286,7 +286,7 @@ const capabilities = [
     name: "Phone control",
     icon: "📱",
     status: {
-      "ChatGPT Dots": { level: "no", note: "Cloud computer only. No native phone OS." },
+      "ChatGPT Dots": { level: "partial", note: "Cloud computer, plus native iPhone apps. Since Dec 17, 2026, ChatGPT and dots on iPhone can connect to Reminders, Contacts, Home, and Alarms (add reminders, look up or update contacts, control Home devices, set alarms) after you review the permissions. iPhone only; no full phone OS control.", source: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", improved: "Dec 21, 2026" },
       "Claude Duet": { level: "no", note: "Cloud VM + browser." },
       "GrokBot": { level: "partial", note: "Phone app connections + browser.", source: "https://docs.x.ai/grok-bot/mobile" },
       "Muse": { level: "no", note: "Cloud Secure VM." },
@@ -356,7 +356,7 @@ const capabilities = [
     name: "Email",
     icon: "✉️",
     status: {
-      "ChatGPT Dots": { level: "yes", note: "Own @dotmail.com address: email it a task, forward or CC it on a thread, and it replies from its own inbox, no Gmail/Outlook connection needed. Rolled out Dec 8, 2026 for Pro and Business (Enterprise preview, Plus coming soon). Plus connectors + cloud computer.", source: "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email", improved: "Dec 11, 2026" },
+      "ChatGPT Dots": { level: "yes", note: "Own @dotmail.com address: email it a task, forward or CC it on a thread, and it replies from its own inbox, no Gmail/Outlook connection needed. Rolled out Dec 8, 2026 for Pro and Business (Enterprise preview); rolling out on ChatGPT Plus from Dec 15, 2026. Plus connectors + cloud computer.", source: "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email" },
       "Claude Duet": { level: "partial", note: "Gmail connectors; drafts.", source: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" },
       "GrokBot": { level: "yes", note: "Own address + connectors.", source: "https://docs.x.ai/grok-bot/computer-and-apps" },
       "Muse": {
@@ -378,7 +378,7 @@ const capabilities = [
       "Claude Duet": { level: "no" },
       "GrokBot": { level: "no", note: "Can't read or send your texts. The official phone-apps list covers Calendar, Contacts, Location, Alarms, Reminders (iPhone), and Home (iPhone), with no Messages, SMS, or iMessage access. You can chat with the Bot in its own app, Slack, and Microsoft Teams, but that doesn't count for this row.", source: "https://docs.x.ai/grok-bot/mobile" },
       "Muse": { level: "no" },
-      "Gemini Spark": { level: "no" },
+      "Gemini Spark": { level: "partial", note: "Since Dec 15, 2026, the Gemini app for Mac connects to Apple Messages (with Mail, Notes, Reminders, and Calendar): it can read recent texts and draft replies, and nothing is sent or saved unless you approve. Mac only (Apple Silicon, macOS 15+), English, US first.", source: "https://gemini.google/mac/", improved: "Dec 21, 2026" },
       "OpenClaw": { level: "yes", note: "iMessage, WhatsApp, Signal, Telegram, etc.", source: "https://openclaw.ai/" },
       "Hermes": { level: "yes", note: "Telegram, WhatsApp, Signal, Slack, and more.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging" },
       "Blue Phone": { level: "yes", note: "Full Messages access.", source: "https://heyblue.com/privacy" }
