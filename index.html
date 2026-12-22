@@ -263,6 +263,7 @@
             <th>Gemini Spark</th>
             <th>OpenClaw</th>
             <th>Hermes</th>
+            <th>Pi</th>
             <th>Blue Phone</th>
           </tr>
         </thead>
@@ -279,7 +280,7 @@
 </footer>
 
 <script>
-const agents = ["ChatGPT Dots", "Claude Duet", "GrokBot", "Muse", "Gemini Spark", "OpenClaw", "Hermes", "Blue Phone"];
+const agents = ["ChatGPT Dots", "Claude Duet", "GrokBot", "Muse", "Gemini Spark", "OpenClaw", "Hermes", "Pi", "Blue Phone"];
 
 const capabilities = [
   {
@@ -293,6 +294,7 @@ const capabilities = [
       "Gemini Spark": { level: "no", note: "Cloud + Workspace." },
       "OpenClaw": { level: "partial", note: "Local machine if granted.", source: "https://docs.openclaw.ai/nodes/command-policy" },
       "Hermes": { level: "partial", note: "Local/self-hosted; depends on setup.", source: "https://hermes-agent.nousresearch.com/marketplace/hermes-android" },
+      "Pi": { level: "partial", note: "Runs on your own computer. On Android, Pi runs in Termux, where shell commands can use Android device APIs through the optional Termux:API, and it can reach shared storage if you grant permission. A community package (Lusor phone use) can also interact with apps on iOS and Android phones. No full phone OS control.", source: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/termux.md" },
       "Blue Phone": { level: "yes", note: "Blue OS on Pixel. Full native app control + 2FA.", source: "https://heyblue.com/" }
     }
   },
@@ -307,6 +309,7 @@ const capabilities = [
       "Gemini Spark": { level: "yes", note: "Cloud computer + local files. On Mac, computer use can now click, type, and work across permitted desktop apps in a background window (US, Google AI Plus/Pro/Ultra, from Nov 19, 2026).", source: "https://support.google.com/gemini/answer/18956635" },
       "OpenClaw": { level: "yes", note: "Full local machine.", source: "https://openclaw.ai/" },
       "Hermes": { level: "yes", note: "Full local or VPS control.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/tools" },
+      "Pi": { level: "yes", note: "Full local machine: built-in read, bash, edit, and write tools run with your user permissions. Pi Roam (public alpha, Dec 21, 2026) runs on a machine you control and works on This device, SSH hosts, or Radius machines.", source: "https://earendil.com/posts/pi-roam" },
       "Blue Phone": { level: "partial", note: "Primarily phone; desktop coming.", source: "https://heyblue.com/" }
     }
   },
@@ -321,6 +324,7 @@ const capabilities = [
       "Gemini Spark": { level: "partial", note: "Asks before sign-ins.", source: "https://support.google.com/gemini/answer/17094507" },
       "OpenClaw": { level: "yes", note: "Local; user can grant full auto.", source: "https://docs.openclaw.ai/tools/exec-approvals" },
       "Hermes": { level: "yes", note: "Local; user controls permissions.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/credential-vault" },
+      "Pi": { level: "partial", note: "Local; tools run with your OS permissions and there is no built-in sandbox (Pi Roam lists sandboxing as coming). Permission gates that ask before commands are optional extensions, and MCP credentials can be kept in environment variables.", source: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/security.md" },
       "Blue Phone": { level: "yes", note: "Secure Vault. Auto passwords + OTP.", source: "https://heyblue.com/privacy" }
     }
   },
@@ -335,6 +339,7 @@ const capabilities = [
       "Gemini Spark": { level: "yes", note: "Workspace + personal context.", source: "https://support.google.com/gemini/answer/17094507" },
       "OpenClaw": { level: "yes", note: "Local MEMORY.md + notes.", source: "https://docs.openclaw.ai/concepts/memory" },
       "Hermes": { level: "yes", note: "Persistent memory + self-written skills.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory" },
+      "Pi": { level: "partial", note: "Saves sessions you can continue or resume, and loads AGENTS.md context files into every run, but has no built-in long-term memory. Persistent memory (e.g. MEMORY.md-style notes) comes from community packages.", source: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sessions.md" },
       "Blue Phone": { level: "yes", note: "People, preferences, history from day one.", source: "https://heyblue.com/" }
     }
   },
@@ -349,6 +354,7 @@ const capabilities = [
       "Gemini Spark": { level: "yes", note: "24/7 background tasks.", source: "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/" },
       "OpenClaw": { level: "yes", note: "Heartbeat and scheduled jobs.", source: "https://docs.openclaw.ai/cron-vs-heartbeat" },
       "Hermes": { level: "yes", note: "Always-on with cron and learning loop.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/cron" },
+      "Pi": { level: "partial", note: "Pi Durable keeps long-running agents going across crashes, and Pi Roam can run as a server on an always-on machine. Built-in scheduled tasks are not shipped yet (Roam lists them as planned); community extensions such as pi-schedule-prompt add heartbeat-style scheduling.", source: "https://earendil.com/posts/pi-roam" },
       "Blue Phone": { level: "yes", note: "Background agents and time-based automations; notification triage listed as coming soon.", source: "https://heyblue.com/" }
     }
   },
@@ -367,6 +373,7 @@ const capabilities = [
       "Gemini Spark": { level: "yes", note: "Deep Gmail integration.", source: "https://support.google.com/gemini/answer/17094507" },
       "OpenClaw": { level: "partial", note: "Depends on skills.", source: "https://openclaw.ai/" },
       "Hermes": { level: "partial", note: "Email channel + skills.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/email" },
+      "Pi": { level: "partial", note: "No built-in email. Community extensions such as pi-messaging-bridge add Gmail: read and search threads, with every send, reply, or draft approved by you in the terminal.", source: "https://github.com/Gybra/pi-messaging-bridge" },
       "Blue Phone": { level: "partial", note: "Can work in your mail apps; automatic notification and email triage is listed as coming soon in the beta.", source: "https://heyblue.com/" }
     }
   },
@@ -381,6 +388,7 @@ const capabilities = [
       "Gemini Spark": { level: "partial", note: "Since Dec 15, 2026, the Gemini app for Mac connects to Apple Messages (with Mail, Notes, Reminders, and Calendar): it can read recent texts and draft replies, and nothing is sent or saved unless you approve. Mac only (Apple Silicon, macOS 15+), English, US first.", source: "https://gemini.google/mac/", improved: "Dec 21, 2026" },
       "OpenClaw": { level: "yes", note: "iMessage, WhatsApp, Signal, Telegram, etc.", source: "https://openclaw.ai/" },
       "Hermes": { level: "yes", note: "Telegram, WhatsApp, Signal, Slack, and more.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging" },
+      "Pi": { level: "partial", note: "No built-in messaging. Community extensions such as pi-messaging-bridge and pi-whatsapp let Pi read and search your WhatsApp, Telegram, and Slack conversations, and send only after you approve each message. No iMessage reading found.", source: "https://github.com/Gybra/pi-messaging-bridge" },
       "Blue Phone": { level: "yes", note: "Full Messages access.", source: "https://heyblue.com/privacy" }
     }
   },
@@ -407,6 +415,7 @@ const capabilities = [
       },
       "OpenClaw": { level: "partial", note: "Possible via skills.", source: "https://docs.openclaw.ai/plugins/voice-call/configuration" },
       "Hermes": { level: "partial", note: "Possible via skills/integrations.", source: "https://hermes-agent.nousresearch.com/marketplace/hermes-phone" },
+      "Pi": { level: "no" },
       "Blue Phone": { level: "coming", note: "Call screening and placing calls for you (\"Blue can screen your calls and make calls for you\") are listed as coming soon in the beta.", source: "https://heyblue.com/" }
     }
   },
@@ -421,6 +430,7 @@ const capabilities = [
       "Gemini Spark": { level: "partial", note: "Maps / Workspace.", source: "https://support.google.com/gemini/answer/17094507" },
       "OpenClaw": { level: "partial", note: "If granted locally.", source: "https://docs.openclaw.ai/nodes/location-command" },
       "Hermes": { level: "partial", note: "If granted locally.", source: "https://hermes-agent.nousresearch.com/marketplace/hermes-android" },
+      "Pi": { level: "no" },
       "Blue Phone": { level: "yes", note: "Device-level location.", source: "https://heyblue.com/privacy" }
     }
   },
@@ -435,6 +445,7 @@ const capabilities = [
       "Gemini Spark": { level: "partial", note: "Asks before purchases.", source: "https://support.google.com/gemini/answer/17094507" },
       "OpenClaw": { level: "partial", note: "Depends on setup.", source: "https://docs.openclaw.ai/plugins/plugin-permission-requests" },
       "Hermes": { level: "partial", note: "Depends on skills.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/credential-vault" },
+      "Pi": { level: "partial", note: "No built-in payments. Possible through shell commands, MCP servers, or community browser extensions you add.", source: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md" },
       "Blue Phone": { level: "yes", note: "Can spend via apps.", source: "https://heyblue.com/privacy-security" }
     }
   },
@@ -469,6 +480,7 @@ const capabilities = [
       },
       "OpenClaw": { level: "unknown" },
       "Hermes": { level: "unknown" },
+      "Pi": { level: "unknown" },
       "Blue Phone": { level: "unknown" }
     }
   },
@@ -483,6 +495,7 @@ const capabilities = [
       "Gemini Spark": { level: "partial", note: "Browser with approval.", source: "https://support.google.com/gemini/answer/17094507" },
       "OpenClaw": { level: "partial", note: "Browser or skills.", source: "https://docs.openclaw.ai/tools/browser/agent-tools" },
       "Hermes": { level: "partial", note: "Browser or skills.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/browser" },
+      "Pi": { level: "partial", note: "No built-in shopping. Possible through community browser-automation extensions, MCP servers, or shell commands.", source: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md" },
       "Blue Phone": { level: "yes", note: "Demonstrated Amazon and other apps.", source: "https://heyblue.com/privacy-security" }
     }
   },
@@ -497,6 +510,7 @@ const capabilities = [
       "Gemini Spark": { level: "unknown" },
       "OpenClaw": { level: "partial", note: "Shared sessions.", source: "https://docs.openclaw.ai/concepts/multi-user" },
       "Hermes": { level: "partial", note: "Bot Mode and group chats.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode" },
+      "Pi": { level: "partial", note: "Pi Roam (alpha) is multiplayer: invite people with Viewer to Admin roles, and its agent-to-agent plugin lets a session's agent message, ask, and stop other sessions' agents.", source: "https://github.com/earendil-works/pi/blob/main/apps/roam/plugins/agent-to-agent/README.md" },
       "Blue Phone": { level: "unknown" }
     }
   },
@@ -511,6 +525,7 @@ const capabilities = [
       "Gemini Spark": { level: "yes", note: "Drive + local.", source: "https://blog.google/innovation-and-ai/products/gemini-app/gemini-spark-updates-june-2026/" },
       "OpenClaw": { level: "yes", note: "Full local filesystem.", source: "https://openclaw.ai/" },
       "Hermes": { level: "yes", note: "Full local or VPS files.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/tools" },
+      "Pi": { level: "yes", note: "Full local filesystem through the read, write, edit, and bash tools; on Android, shared storage once permitted.", source: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/cli.md" },
       "Blue Phone": { level: "partial", note: "Device files + cloud.", source: "https://heyblue.com/privacy" }
     }
   },
@@ -525,6 +540,7 @@ const capabilities = [
       "Gemini Spark": { level: "yes", note: "Cloud browser.", source: "https://support.google.com/gemini/answer/17094507" },
       "OpenClaw": { level: "yes", note: "Local browser control.", source: "https://docs.openclaw.ai/tools/browser/agent-tools" },
       "Hermes": { level: "yes", note: "Browser tools.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/browser" },
+      "Pi": { level: "partial", note: "No built-in browser tool. Browser control comes from community extensions (e.g. Playwright or chrome-devtools based) or MCP servers such as Playwright MCP.", source: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md" },
       "Blue Phone": { level: "yes", note: "Full app and browser control.", source: "https://heyblue.com/privacy-security" }
     }
   },
@@ -539,6 +555,7 @@ const capabilities = [
       "Gemini Spark": { level: "partial", note: "Voice and some visual.", source: "https://blog.google/innovation-and-ai/products/gemini-app/productivity-features-gemini-live/" },
       "OpenClaw": { level: "partial", note: "Depends on local permissions.", source: "https://docs.openclaw.ai/concepts/features" },
       "Hermes": { level: "partial", note: "Depends on local permissions.", source: "https://hermes-agent.nousresearch.com/marketplace/hermes-android" },
+      "Pi": { level: "partial", note: "Accepts pasted or dropped images. Earendil's official pi-voice extension adds local speech-to-text from the microphone. No camera access.", source: "https://github.com/earendil-works/pi-voice" },
       "Blue Phone": { level: "yes", note: "Full device hardware access.", source: "https://heyblue.com/privacy" }
     }
   },
@@ -553,6 +570,7 @@ const capabilities = [
       "Gemini Spark": { level: "partial", note: "Workspace + browser.", source: "https://support.google.com/gemini/answer/17094507" },
       "OpenClaw": { level: "partial", note: "Depends on user setup.", source: "https://docs.openclaw.ai/nodes/command-policy" },
       "Hermes": { level: "partial", note: "Depends on skills and setup.", source: "https://hermes-agent.nousresearch.com/marketplace/hermes-android" },
+      "Pi": { level: "partial", note: "No dedicated integrations. Depends on MCP servers, skills, or extensions you add.", source: "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md" },
       "Blue Phone": { level: "partial", note: "Can use any installed app.", source: "https://heyblue.com/" }
     }
   },
@@ -567,6 +585,7 @@ const capabilities = [
       "Gemini Spark": { level: "yes", note: "Proactive Workspace help.", source: "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/" },
       "OpenClaw": { level: "partial", note: "Depends on user skills.", source: "https://docs.openclaw.ai/cron-vs-heartbeat" },
       "Hermes": { level: "yes", note: "Self-improving learning loop.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills" },
+      "Pi": { level: "partial", note: "No built-in proactive behavior. Depends on extensions and schedules you add, such as community heartbeat-style scheduling.", source: "https://github.com/tintinweb/pi-schedule-prompt" },
       "Blue Phone": { level: "coming", note: "Notification triage listed as coming soon.", source: "https://heyblue.com/" }
     }
   },
@@ -581,6 +600,7 @@ const capabilities = [
       "Gemini Spark": { level: "no" },
       "OpenClaw": { level: "yes", note: "Open source, local-first, model-agnostic.", source: "https://openclaw.ai/" },
       "Hermes": { level: "yes", note: "MIT open source, model-agnostic, self-improving.", source: "https://hermes-agent.nousresearch.com/open-source-ai-agent" },
+      "Pi": { level: "yes", note: "MIT open source (Earendil), runs locally on your machine, model-agnostic across 40+ providers including local models.", source: "https://github.com/earendil-works/pi/blob/main/LICENSE" },
       "Blue Phone": { level: "no" }
     }
   }
