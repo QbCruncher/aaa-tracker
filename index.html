@@ -220,7 +220,7 @@
 <header>
   <h1>AI Agent Avalanche (AAA)</h1>
   <p class="subtitle">AI agents are racing to become the same product: a personal assistant that can run your entire digital life. This tracker shows how close each one is right now.</p>
-  <div class="update-note">Last updated: Dec 21, 2026 · Green = fully available</div>
+  <div class="update-note">Last updated: Jan 1, 2027 · Green = fully available</div>
 </header>
 
 <div class="container">
@@ -287,7 +287,7 @@ const capabilities = [
     name: "Phone control",
     icon: "📱",
     status: {
-      "ChatGPT Dots": { level: "partial", note: "Cloud computer, plus native iPhone apps. Since Dec 17, 2026, ChatGPT and dots on iPhone can connect to Reminders, Contacts, Home, and Alarms (add reminders, look up or update contacts, control Home devices, set alarms) after you review the permissions. iPhone only; no full phone OS control.", source: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", improved: "Dec 21, 2026" },
+      "ChatGPT Dots": { level: "partial", note: "Cloud computer, plus native iPhone apps. Since Dec 17, 2026, ChatGPT and dots on iPhone can connect to Reminders, Contacts, Home, and Alarms (add reminders, look up or update contacts, control Home devices, set alarms) after you review the permissions. iPhone only; no full phone OS control.", source: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" },
       "Claude Duet": { level: "no", note: "Cloud VM + browser." },
       "GrokBot": { level: "partial", note: "Phone app connections + browser.", source: "https://docs.x.ai/grok-bot/mobile" },
       "Muse": { level: "no", note: "Cloud Secure VM." },
@@ -385,7 +385,7 @@ const capabilities = [
       "Claude Duet": { level: "no" },
       "GrokBot": { level: "no", note: "Can't read or send your texts. The official phone-apps list covers Calendar, Contacts, Location, Alarms, Reminders (iPhone), and Home (iPhone), with no Messages, SMS, or iMessage access. You can chat with the Bot in its own app, Slack, and Microsoft Teams, but that doesn't count for this row.", source: "https://docs.x.ai/grok-bot/mobile" },
       "Muse": { level: "no" },
-      "Gemini Spark": { level: "partial", note: "Since Dec 15, 2026, the Gemini app for Mac connects to Apple Messages (with Mail, Notes, Reminders, and Calendar): it can read recent texts and draft replies, and nothing is sent or saved unless you approve. Mac only (Apple Silicon, macOS 15+), English, US first.", source: "https://gemini.google/mac/", improved: "Dec 21, 2026" },
+      "Gemini Spark": { level: "partial", note: "Since Dec 15, 2026, the Gemini app for Mac connects to Apple Messages (with Mail, Notes, Reminders, and Calendar): it can read recent texts and draft replies, and nothing is sent or saved unless you approve. Mac only (Apple Silicon, macOS 15+), English, US first.", source: "https://gemini.google/mac/" },
       "OpenClaw": { level: "yes", note: "iMessage, WhatsApp, Signal, Telegram, etc.", source: "https://openclaw.ai/" },
       "Hermes": { level: "yes", note: "Telegram, WhatsApp, Signal, Slack, and more.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging" },
       "Pi": { level: "partial", note: "No built-in messaging. Community extensions such as pi-messaging-bridge and pi-whatsapp let Pi read and search your WhatsApp, Telegram, and Slack conversations, and send only after you approve each message. No iMessage reading found.", source: "https://github.com/Gybra/pi-messaging-bridge" },
@@ -505,8 +505,8 @@ const capabilities = [
     status: {
       "ChatGPT Dots": { level: "unknown" },
       "Claude Duet": { level: "unknown" },
-      "GrokBot": { level: "partial", note: "Multiple bots share computer; handoff.", source: "https://docs.x.ai/grok-bot/computer-and-apps" },
-      "Muse": { level: "unknown" },
+      "GrokBot": { level: "partial", note: "Multiple bots share a computer and hand off work. Since Dec 20, 2026 (Desktop 1.14.0), @Bot in Slack can read your other Bots' work and hand a task to the best fit, and when several people tag @Bot in one thread each gets their own Bot.", source: "https://grok.com/product/bot/changelog" },
+      "Muse": { level: "yes", note: "Muse Network (Dec 21, 2026) connects your Muse with the Muses of people you approve, so the agents compare calendars, relay information, and coordinate shared plans in the background, with per-connection sharing rules and your approval. Spaces can also be shared with friends, family, and colleagues. Available everywhere Muse is.", source: "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/", improved: "Jan 1, 2027" },
       "Gemini Spark": { level: "unknown" },
       "OpenClaw": { level: "partial", note: "Shared sessions.", source: "https://docs.openclaw.ai/concepts/multi-user" },
       "Hermes": { level: "partial", note: "Bot Mode and group chats.", source: "https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode" },
